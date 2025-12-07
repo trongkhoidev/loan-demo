@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Loan - Blockchain Loan Platform</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/loan.css" />
+</head>
+<body>
+  <nav>
+    <h3>💰 Apply for Loan</h3>
+    <div>
+      <a href="dashboard_customer.html" style="color: white; margin-right: 15px; text-decoration: none;">Dashboard</a>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+  
+  <div class="content">
+    <!-- Header Section -->
+    <div class="loan-header">
+      <h1>Apply for a Loan</h1>
+      <p class="subtitle">Get competitive rates with flexible repayment terms</p>
+      <p id="welcomeMsg">Welcome back, <span id="userName"></span> 👋</p>
+    </div>
+
+    <div class="loan-application-container">
+      <!-- LEFT FORM: Input Form -->
+      <div class="input-form-section">
+        <div class="form-card">
+          <div class="form-header">
+            <div class="step-indicator active">
+              <span class="step-number">1</span>
+              <span class="step-label">Loan Application</span>
+            </div>
+          </div>
+
+          <form id="loanForm" class="loan-form">
+            <!-- STEP 1: COLLATERAL SELECTION (FIRST) -->
+            <div class="form-step active" id="stepCollateral">
+              <div class="step-title">
+                <h2>Select Your Collateral</h2>
+                <p class="step-description">Choose your collateral type to determine your borrowing capacity</p>
+              </div>
+
+              <!-- Collateral Type Buttons -->
+              <div class="collateral-buttons-container">
+                <div id="collateralButtons" class="collateral-buttons-grid">
+                  <!-- Populated by JavaScript -->
+                </div>
+                
+                <!-- Other Collateral Button -->
+                <button type="button" class="collateral-btn other-btn" data-id="other">
+                  <div class="collateral-btn-icon">➕</div>
+                  <div class="collateral-btn-title">Other</div>
+                  <div class="collateral-btn-desc">Specify your collateral</div>
+                </button>
+                
+                <!-- No Collateral Button -->
+                <button type="button" class="collateral-btn no-collateral-btn" data-id="none">
+                  <div class="collateral-btn-icon">🚫</div>
+                  <div class="collateral-btn-title">No Collateral</div>
+                  <div class="collateral-btn-desc">Unsecured loan</div>
+                </button>
+              </div>
+
+              <!-- Other Collateral Input (shown when Other is selected) -->
+              <div id="otherCollateralGroup" class="form-group" style="display: none;">
+                <label for="otherCollateral">Specify Your Collateral Type</label>
+                <input type="text" id="otherCollateral" name="otherCollateral" placeholder="e.g., Boat, RV, Art Collection, etc." />
+                <div id="collateralSuggestions" class="suggestions-box" style="display: none;">
+                  <div class="suggestions-header">💡 Common Collateral Types:</div>
+                  <div class="suggestions-list" id="suggestionsList"></div>
+                </div>
+              </div>
+
+              <!-- Collateral Value Input (shown after collateral type selected) -->
+              <div id="collateralValueGroup" class="form-group" style="display: none;">
+                <label for="collateralValue">
+                  <span class="label-text">Collateral Value (USD)</span>
+                  <span class="label-icon">💵</span>
+                </label>
+                <div class="input-wrapper" style="margin-right: 20px;">
+                  
+                  <input type="number" id="collateralValue" name="collateralValue" min="0" step="100" placeholder="Enter collateral value" />
+                </div>
+                <div id="collateralInfoCard" class="collateral-info-display" style="display: none;"></div>
+                <div id="maxLoanDisplay" class="max-loan-display" style="display: none;"></div>
+              </div>
+
+              <!-- Asset Ownership Description -->
+              <div id="assetOwnershipGroup" class="form-group" style="display: none;">
+                <label for="assetOwnership">
+                  <span class="label-text">Asset Ownership Description</span>
+                  <span class="label-icon">📄</span>
+                </label>
+                <textarea id="assetOwnership" name="assetOwnership" rows="4" placeholder="Please provide details to prove ownership of this asset. For example: Property address, Vehicle VIN number, Account number, Certificate details, etc."></textarea>
+                <small>Provide specific details (address, VIN, account number, certificate number, etc.) to verify your ownership of this asset</small>
+              </div>
+
+              <!-- Continue Button -->
+              <button type="button" class="btn-primary" id="continueToLoanDetails" style="display: none;">
+                Continue to Loan Details →
+              </button>
+            </div>
+
+            <!-- STEP 2: LOAN AMOUNT & TERM (SECOND - Only shown after collateral) -->
+            <div class="form-step" id="stepLoanDetails" style="display: none;">
+              <div class="step-title">
+                <h2>Loan Amount & Terms</h2>
+                <p class="step-description">Enter your desired loan amount and repayment period</p>
+              </div>
+
+              <!-- Loan Amount -->
+              <div class="form-group">
+                <label for="amount">
+                  <span class="label-text">Loan Amount (USD)</span>
+                  <span class="label-icon">💵</span>
+                </label>
+                <div class="input-wrapper" style="margin-right: 20px;">
+                  <input type="number" id="amount" name="amount" min="100" step="100" required placeholder="Enter loan amount" />
+                </div>
+                <div class="amount-suggestions" id="amountSuggestions"></div>
+                <small id="amountHint">Minimum: $100</small>
+              </div>
+
+              <!-- Loan Duration -->
+              <div class="form-group">
+                <label for="duration">
+                  <span class="label-text">Loan Duration</span>
+                  <span class="label-icon">📅</span>
+                </label>
+                <div class="duration-selector">
+                  <input type="range" id="durationSlider" min="1" max="36" value="12" />
+                  <div class="duration-display">
+                    <input type="number" id="duration" name="duration" min="1" max="36" value="12" required />
+                    <span class="duration-unit">months</span>
+                  </div>
+                  <div class="duration-presets">
+                    <button type="button" class="preset-btn" data-months="3">3M</button>
+                    <button type="button" class="preset-btn" data-months="6">6M</button>
+                    <button type="button" class="preset-btn active" data-months="12">12M</button>
+                    <button type="button" class="preset-btn" data-months="24">24M</button>
+                    <button type="button" class="preset-btn" data-months="36">36M</button>
+                  </div>
+                </div>
+                <small>Shorter terms = Lower rates | Longer terms = Higher rates</small>
+              </div>
+
+              <!-- Loan Purpose -->
+              <div class="form-group">
+                <label for="purpose">
+                  <span class="label-text">Loan Purpose</span>
+                  <span class="label-icon">🎯</span>
+                </label>
+                <select id="purpose" name="purpose" required>
+                  <option value="">Select loan purpose</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Business">Business</option>
+                  <option value="Education">Education</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Home Improvement">Home Improvement</option>
+                  <option value="Debt Consolidation">Debt Consolidation</option>
+                  <option value="Vehicle Purchase">Vehicle Purchase</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <div class="form-navigation">
+                <button type="button" class="btn-secondary" id="backToCollateral">← Back to Collateral</button>
+                <button type="submit" class="submit-btn">
+                  <span>Submit Loan Application</span>
+                  <span class="btn-icon">→</span>
+                </button>
+              </div>
+            </div>
+
+            <p id="loanMessage"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM: Preview Form -->
+      <div class="preview-form-section">
+        <div class="preview-card">
+          <div class="form-header">
+            <div class="step-indicator">
+              <span class="step-number">2</span>
+              <span class="step-label">Loan Preview</span>
+            </div>
+          </div>
+
+          <div class="preview-content">
+            <h3 class="preview-title">Loan Terms Preview</h3>
+            
+            <!-- Empty State -->
+            <div id="emptyPreview" class="empty-preview">
+              <div class="empty-icon">📊</div>
+              <p class="empty-title">Complete Step 1 to see your loan terms</p>
+              <p class="empty-description">Select your collateral and enter loan details to get personalized rates</p>
+            </div>
+
+            <!-- Calculation Preview -->
+            <div id="calculationPreview" class="calculation-preview" style="display: none;">
+              <!-- Collateral Summary -->
+              <div id="previewCollateralSummary" class="preview-collateral-summary" style="display: none;"></div>
+
+              <!-- Loan Terms -->
+              <div class="preview-terms">
+                <div class="calc-item">
+                  <span>Annual Interest Rate:</span>
+                  <strong id="previewRate">-</strong>
+                </div>
+                <div class="calc-item">
+                  <span>APR:</span>
+                  <strong id="previewAPR">-</strong>
+                </div>
+                <div class="calc-item">
+                  <span>Total Interest:</span>
+                  <strong id="previewInterest">-</strong>
+                </div>
+                <div class="calc-item">
+                  <span>Total Payable:</span>
+                  <strong id="previewTotal">-</strong>
+                </div>
+                <div class="calc-item highlight">
+                  <span>Monthly Payment:</span>
+                  <strong id="previewMonthly">-</strong>
+                </div>
+              </div>
+
+              <!-- Payment Schedule Preview -->
+              <div class="payment-schedule-preview">
+                <h4>Payment Breakdown</h4>
+                <div class="schedule-item">
+                  <span>Number of Payments:</span>
+                  <strong id="previewPayments">-</strong>
+                </div>
+                <div class="schedule-item">
+                  <span>Principal Amount:</span>
+                  <strong id="previewPrincipal">-</strong>
+                </div>
+                <div class="schedule-item">
+                  <span>Total Interest:</span>
+                  <strong id="previewInterest2">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Cards -->
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon">⚡</div>
+              <h4>Fast Approval</h4>
+              <p>Get approved in minutes</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">🔒</div>
+              <h4>Secure & Safe</h4>
+              <p>Encrypted & protected</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">💰</div>
+              <h4>Best Rates</h4>
+              <p>Competitive pricing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/session.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/loan.js"></script>
+</body>
+</html>

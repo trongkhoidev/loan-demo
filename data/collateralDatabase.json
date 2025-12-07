@@ -1,0 +1,115 @@
+{
+  "collaterals": [
+    {
+      "id": 1,
+      "type": "Real Estate - Residential",
+      "category": "real_estate",
+      "description": "Residential property (house, apartment, condo)",
+      "minValue": 50000,
+      "maxValue": 2000000,
+      "loanToValueRatio": 0.7,
+      "example": "House worth $200,000",
+      "verificationLevel": "high"
+    },
+    {
+      "id": 2,
+      "type": "Real Estate - Commercial",
+      "category": "real_estate",
+      "description": "Commercial property (office, retail, warehouse)",
+      "minValue": 100000,
+      "maxValue": 5000000,
+      "loanToValueRatio": 0.65,
+      "example": "Commercial building worth $500,000",
+      "verificationLevel": "high"
+    },
+    {
+      "id": 3,
+      "type": "Vehicle - Car",
+      "category": "vehicle",
+      "description": "Passenger vehicle (car, SUV, truck)",
+      "minValue": 5000,
+      "maxValue": 100000,
+      "loanToValueRatio": 0.8,
+      "example": "Car worth $30,000",
+      "verificationLevel": "medium"
+    },
+    {
+      "id": 4,
+      "type": "Vehicle - Luxury",
+      "category": "vehicle",
+      "description": "Luxury vehicle (premium brands)",
+      "minValue": 50000,
+      "maxValue": 300000,
+      "loanToValueRatio": 0.75,
+      "example": "Luxury car worth $100,000",
+      "verificationLevel": "high"
+    },
+    {
+      "id": 5,
+      "type": "Savings Account",
+      "category": "savings",
+      "description": "Bank savings account or certificate of deposit",
+      "minValue": 10000,
+      "maxValue": 500000,
+      "loanToValueRatio": 0.9,
+      "example": "Savings account with $50,000",
+      "verificationLevel": "high"
+    },
+    {
+      "id": 6,
+      "type": "Investment Portfolio",
+      "category": "investment",
+      "description": "Stocks, bonds, mutual funds portfolio",
+      "minValue": 25000,
+      "maxValue": 1000000,
+      "loanToValueRatio": 0.6,
+      "example": "Investment portfolio worth $100,000",
+      "verificationLevel": "medium"
+    },
+    {
+      "id": 7,
+      "type": "Equipment - Business",
+      "category": "equipment",
+      "description": "Business equipment and machinery",
+      "minValue": 10000,
+      "maxValue": 500000,
+      "loanToValueRatio": 0.5,
+      "example": "Business equipment worth $75,000",
+      "verificationLevel": "medium"
+    },
+    {
+      "id": 8,
+      "type": "Jewelry & Precious Metals",
+      "category": "valuables",
+      "description": "Gold, silver, jewelry, collectibles",
+      "minValue": 5000,
+      "maxValue": 200000,
+      "loanToValueRatio": 0.4,
+      "example": "Gold jewelry worth $25,000",
+      "verificationLevel": "low"
+    },
+    {
+      "id": 9,
+      "type": "Cryptocurrency",
+      "category": "crypto",
+      "description": "Bitcoin, Ethereum, or other cryptocurrencies",
+      "minValue": 10000,
+      "maxValue": 500000,
+      "loanToValueRatio": 0.5,
+      "example": "Cryptocurrency portfolio worth $50,000",
+      "verificationLevel": "medium"
+    },
+    {
+      "id": 10,
+      "type": "Accounts Receivable",
+      "category": "business",
+      "description": "Outstanding invoices and receivables",
+      "minValue": 20000,
+      "maxValue": 1000000,
+      "loanToValueRatio": 0.7,
+      "example": "Accounts receivable worth $200,000",
+      "verificationLevel": "medium"
+    }
+  ]
+}
+

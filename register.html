@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan Platform - Register</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Blockchain Loan Platform</h2>
+    <h3>Create Account</h3>
+    <form id="registerForm">
+      <input type="text" id="regName" placeholder="Full Name" required />
+      <input type="email" id="regEmail" placeholder="Email" required />
+      <input type="password" id="regPassword" placeholder="Password (min 6 characters)" required />
+      <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required />
+      <select id="regRole" style="width: 95%; margin: 10px 0; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+        <option value="customer">Customer</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit">Register</button>
+    </form>
+    <p id="regMessage"></p>
+    <p style="margin-top: 20px; font-size: 14px;">
+      Already have an account? <a href="./index.html" style="color: #0284c7;">Login here</a>
+    </p>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>
+

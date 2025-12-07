@@ -1,0 +1,16 @@
+{
+  "users": [
+    { "email": "user@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van A" },
+    { "email": "user2@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van B" },
+    { "email": "user3@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van C" },
+    { "email": "user4@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van D" },
+    { "email": "user5@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van E" },
+    { "email": "user6@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van F" },
+    { "email": "user7@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van G" },
+    { "email": "user8@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van H" },
+    { "email": "user9@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van I" },
+    { "email": "user10@mail.com", "password": "123456", "role": "customer", "name": "Nguyen Van J" },
+    { "email": "admin1@mail.com", "password": "admin", "role": "admin", "name": "Admin Team" }
+  ]
+}
+
